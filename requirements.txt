@@ -10,3 +10,4 @@ pandas
 scikit-learn
 matplotlib
 pymysql
+psycopg2-binary

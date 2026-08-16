@@ -40,16 +40,22 @@ def create_app(config_class=Config):
     def index():
         from flask import render_template
         from app.models import Product
-        # Fetch latest marketplace products for landing preview
-        preview_products = Product.query.filter_by(
-            is_available=True
-        ).filter(Product.stock > 0).order_by(
-            Product.created_at.desc()
-        ).limit(4).all()
+        try:
+            # Fetch latest marketplace products for landing preview
+            preview_products = Product.query.filter_by(
+                is_available=True
+            ).filter(Product.stock > 0).order_by(
+                Product.created_at.desc()
+            ).limit(4).all()
+        except Exception as e:
+            print(f"Database connection error: {e}")
+            preview_products = []
+            
         return render_template(
             'landing.html',
             title='PoultryConnect — Smart Farming, Better Living',
             preview_products=preview_products,
+            db_error=len(preview_products) == 0 # Flag to optionally show a warning
         )
 
     return app
